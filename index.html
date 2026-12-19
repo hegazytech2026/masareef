@@ -1179,9 +1179,13 @@
           h += '<section class="card">' +
             '<div class="card-head"><h2 class="card-title">' + svg("chart", 17) + "آخر ست شهور</h2></div>" +
             months.map(function (x) {
+              var empty = x.n === 0 && !x.pay;
               return '<div class="cat-row">' +
-                '<span class="row-main"><span class="row-title">' + MONTHS[x.m] + " " + x.y + '</span><span class="row-sub"><bdi>' + x.n + "</bdi> حركة · قبض <bdi>" + num(x.pay) + "</bdi></span></span>" +
-                '<span class="row-amt num">' + num(x.spent) + "<small>ج.م</small></span></div>";
+                '<span class="row-main"><span class="row-title">' + MONTHS[x.m] + " " + x.y + '</span><span class="row-sub">' +
+                (empty ? "مفيش صرف ولا أيام شغل"
+                       : "<bdi>" + x.n + "</bdi> حركة · قبض <bdi>" + num(x.pay) + "</bdi>") +
+                '</span></span>' +
+                '<span class="row-amt num">' + (empty ? "—" : num(x.spent) + "<small>ج.م</small>") + "</span></div>";
             }).join("") +
             "</section>";
 

@@ -971,7 +971,8 @@
           var maxDay = 0, topDay = null;
           perDay.forEach(function (x) { if (x.total > maxDay) { maxDay = x.total; topDay = x; } });
           var pick = S.ui.chartDay ? perDay[S.ui.chartDay - 1] : null;
-          var avg = spent > 0 && elapsed > 0 ? round2(spent / elapsed) : null;
+          var avg = spent > 0 && elapsed > 0 ? (spent / elapsed) : null;
+          var avgShown = avg === null ? null : (avg >= 100 ? Math.round(avg) : Math.round(avg * 10) / 10);
           h += '<section class="card">' +
             '<div class="card-head"><h2 class="card-title">' + svg("chart", 17) + "صرفت في الشهر</h2>" +
             '<span class="card-note">' + (list.length ? countAr(list.length) : "لسه مفيش") + "</span></div>";
@@ -990,7 +991,7 @@
             '<b class="num">' + (pick ? num(pick.total) : topDay ? num(topDay.total) : "—") + "</b>" +
             "<small>" + (pick ? countAr(pick.n) : topDay ? topDay.d + " " + MONTHS[S.cur.m] : "لسه مفيش صرف") + "</small></div>" +
             '<div class="mini"><span>متوسط الصرف في اليوم</span>' +
-            '<b class="num">' + (avg !== null ? num(avg) : "—") + "</b>" +
+            '<b class="num">' + (avgShown !== null ? num(avgShown) : "—") + "</b>" +
             "<small>" + (avg !== null ? "على " + elapsed + " يوم" : "لسه مفيش صرف") + "</small></div>" +
             "</div>" +
             '<p class="hint">دوس على أي يوم في الرسم تشوف صرفه.</p>';

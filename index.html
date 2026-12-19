@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0f16" />
-    <meta name="app-ver" content="v12" />
+    <meta name="app-ver" content="v13" />
     <meta name="description" content="مصاريفك وأيام شغلك وقبضك، كل حاجة على تليفونك ومفيش حاجة بتتبعت لأي مكان." />
     <link rel="manifest" href="./manifest.webmanifest" id="mx-manifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -114,6 +114,18 @@
         --gauge-track: rgba(15, 27, 45, .10);
         --shadow: 0 1px 2px rgba(15, 27, 45, .05), 0 10px 26px rgba(15, 27, 45, .05);
         --logo-grad: linear-gradient(145deg, #e3f4f8, #eef7fa);
+      }
+      html[data-theme="light"] .top-add {
+        background: var(--cyan); border-color: var(--cyan); color: var(--on-accent);
+        box-shadow: 0 6px 16px rgba(14, 142, 166, .28);
+      }
+      html[data-theme="light"] .top-ico {
+        background: #ffffff; border-color: #cbd6e2; color: #46586e;
+      }
+      html[data-theme="light"] .nav .fab {
+        box-shadow: 0 8px 22px rgba(14, 142, 166, .32);
+      }
+      html[data-theme="light"] {
         --hero-grad:
           radial-gradient(120% 90% at 100% 0%, rgba(14, 142, 166, .14), transparent 62%),
           linear-gradient(160deg, #ffffff 0%, #f8fbfd 60%, #f2f7fa 100%);
@@ -353,15 +365,22 @@
         background: var(--nav-bg);
         backdrop-filter: blur(14px);
         border-top: 1px solid var(--line);
-        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        padding: 7px 12px calc(9px + env(safe-area-inset-bottom));
       }
-      .nav-inner { max-width: 620px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; }
+      .nav-inner {
+        max-width: 620px; margin: 0 auto; display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px; align-items: center; justify-items: center;
+      }
       .nav a, .nav button {
-        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+        width: 100%; min-width: 0;
         white-space: nowrap;
         border: 0; background: transparent; color: var(--dim-2);
-        font-size: 10px; font-weight: 700; text-decoration: none; padding: 6px 2px;
+        font-size: 10px; font-weight: 700; text-decoration: none; padding: 5px 0 3px;
+        line-height: 1.25;
       }
+      .nav a span, .nav button span { max-width: 100%; overflow: visible; }
       .nav a.on { color: var(--cyan); }
       .nav .fab {
         width: 54px; height: 54px; border-radius: 50%; margin: 0 auto;
@@ -384,6 +403,11 @@
       .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
       .sheet-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
       .x { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--dim); }
+      @media (max-width: 370px) {
+        .nav { padding: 7px 10px calc(9px + env(safe-area-inset-bottom)); }
+        .nav-inner { gap: 2px; }
+        .nav a, .nav button { font-size: 9.5px; gap: 3px; }
+      }
       @media (max-width: 359px) {
         .hero-value { font-size: 34px; }
         .fact b { font-size: 14px; }
@@ -1052,7 +1076,7 @@
             '<div class="amount-box"><input inputmode="decimal" data-field="amount" value="' + esc(u.amount) + '" placeholder="0" aria-label="المبلغ" /><span class="cur">ج.م</span></div>' +
             '<input class="inp" data-field="note" value="' + esc(u.note) + '" placeholder="اتصرف في إيه؟ (مش لازم)" maxlength="80" aria-label="ملاحظة" />' +
             '<span class="label">نوع المصروف</span>' +
-            '<div class="chips scroll">' + CATS.map(function (c) {
+            '<div class="chips wrap">' + CATS.map(function (c) {
               return '<button class="chip" aria-pressed="' + (u.cat === c.name) + '" data-act="pick-cat" data-cat="' + c.name + '">' +
                 '<span class="chip-dot" style="background:' + c.color + '"></span>' + c.name + "</button>";
             }).join("") + "</div>" +
@@ -1098,7 +1122,7 @@
             sugg.push({ note: n, cat: e.cat });
           });
           if (sugg.length) {
-            h += '<span class="label">اقتراحات من اللي كتبته قبل كده</span><div class="chips scroll">' +
+            h += '<span class="label">اقتراحات من اللي كتبته قبل كده</span><div class="chips wrap">' +
               sugg.slice(0, 12).map(function (s) {
                 return '<button class="chip chip-ghost" data-act="sugg" data-note="' + esc(s.note) + '" data-cat="' + esc(s.cat) + '">' + esc(s.note) + "</button>";
               }).join("") + "</div>";
@@ -1122,7 +1146,7 @@
             '<div style="position:relative;margin-bottom:10px">' +
             '<input class="inp" data-field="search" value="' + esc(u.search) + '" placeholder="دوّر على مصروف…" style="padding-inline-start:38px" />' +
             '<span style="position:absolute;inset-inline-start:12px;top:11px;color:#6c7a8e">' + svg("search", 17) + "</span></div>" +
-            '<div class="chips scroll">' +
+            '<div class="chips wrap">' +
             '<button class="chip" aria-pressed="' + (!u.filterCat && !u.filterSrc) + '" data-act="filter-all">الكل</button>' +
             CATS.filter(function (c) { return list.some(function (e) { return e.cat === c.name; }); }).map(function (c) {
               return '<button class="chip" aria-pressed="' + (u.filterCat === c.name) + '" data-act="filter-cat" data-cat="' + c.name + '">' +
@@ -1291,7 +1315,7 @@
             '<div class="sheet-head"><h3>مصروف سريع</h3>' +
             '<button class="x" data-act="close-sheet" aria-label="اقفل">' + svg("x", 18) + "</button></div>" +
             '<div class="amount-box"><input inputmode="decimal" data-field="sheetAmount" value="' + esc(u.sheetAmount) + '" placeholder="0" aria-label="المبلغ" /><span class="cur">ج.م</span></div>' +
-            '<div class="chips scroll">' + CATS.map(function (c) {
+            '<div class="chips wrap">' + CATS.map(function (c) {
               return '<button class="chip" aria-pressed="' + (u.sheetCat === c.name) + '" data-act="sheet-cat" data-cat="' + c.name + '">' +
                 '<span class="chip-dot" style="background:' + c.color + '"></span>' + c.name + "</button>";
             }).join("") + "</div>" +

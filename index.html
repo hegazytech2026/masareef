@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0f16" />
-    <meta name="app-ver" content="v13" />
+    <meta name="app-ver" content="v14" />
     <meta name="description" content="مصاريفك وأيام شغلك وقبضك، كل حاجة على تليفونك ومفيش حاجة بتتبعت لأي مكان." />
     <link rel="manifest" href="./manifest.webmanifest" id="mx-manifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -67,7 +67,8 @@
         --amber: #fbbf24;
         --amber-wash: rgba(251, 191, 36, 0.12);
         --violet: #a78bfa;
-        --radius: 20px;
+        --radius: 22px;
+        --card-line: rgba(255, 255, 255, .06);
         --wash: rgba(255, 255, 255, .045);
         --track-bg: rgba(255, 255, 255, .08);
         --bar: rgba(56, 219, 232, .22);
@@ -77,7 +78,7 @@
         --nav-bg: rgba(13, 18, 26, .94);
         --scrim: rgba(0, 0, 0, .6);
         --gauge-track: rgba(255, 255, 255, .09);
-        --shadow: none;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 10px 26px rgba(0, 0, 0, .13);
         --logo-grad: linear-gradient(145deg, #1e3a4a, #12202c);
         --hero-grad:
           radial-gradient(120% 90% at 100% 0%, rgba(56, 219, 232, .22), transparent 60%),
@@ -85,8 +86,9 @@
         color-scheme: dark;
       }
       html[data-theme="light"] {
-        --bg: #f5f7fa;
-        --bg-2: #ffffff;
+        --bg: #eef2f7;
+        --card-line: rgba(15, 27, 45, .055);
+        --bg-2: #f6f8fb;
         --card: #ffffff;
         --card-2: #eef2f6;
         --line: rgba(15, 27, 45, .09);
@@ -112,7 +114,7 @@
         --nav-bg: rgba(255, 255, 255, .93);
         --scrim: rgba(15, 27, 45, .38);
         --gauge-track: rgba(15, 27, 45, .10);
-        --shadow: 0 1px 2px rgba(15, 27, 45, .05), 0 10px 26px rgba(15, 27, 45, .05);
+        --shadow: 0 1px 2px rgba(15, 27, 45, .04), 0 10px 26px rgba(15, 27, 45, .06);
         --logo-grad: linear-gradient(145deg, #e3f4f8, #eef7fa);
       }
       html[data-theme="light"] .top-add {
@@ -146,7 +148,7 @@
 
       .app {
         min-height: 100vh;
-        padding: calc(14px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom));
+        padding: calc(16px + env(safe-area-inset-top)) 14px calc(100px + env(safe-area-inset-bottom));
         max-width: 620px;
         margin: 0 auto;
       }
@@ -180,8 +182,8 @@
       /* ---------- month stepper ---------- */
       .month {
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        background: var(--card); border: 1px solid var(--line);
-        border-radius: 14px; padding: 6px 8px; margin-bottom: 14px;
+        background: var(--card); border: 1px solid var(--card-line);
+        border-radius: 18px; padding: 6px 8px; margin-bottom: 14px;
       }
       .month-btn {
         width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
@@ -194,13 +196,13 @@
 
       /* ---------- cards ---------- */
       .card {
-        background: var(--card); border: 1px solid var(--line);
-        border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+        background: var(--card); border: 1px solid var(--card-line);
+        border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
         box-shadow: var(--shadow);
       }
       .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
       .card-title { margin: 0; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-      .card-title svg { color: var(--cyan); }
+      .card-title svg { color: var(--cyan); opacity: .9; }
       .card-note { font-size: 11.5px; color: var(--dim); }
       .muted { color: var(--dim); }
       .hint { margin: 10px 0 0; font-size: 11.5px; line-height: 19px; color: var(--dim-2); }
@@ -212,8 +214,8 @@
       .hero {
         position: relative; overflow: hidden;
         background: var(--hero-grad);
-        border: 1px solid rgba(56, 219, 232, .18);
-        border-radius: 24px; padding: 18px; margin-bottom: 12px;
+        border: 1px solid var(--card-line);
+        border-radius: 26px; padding: 18px; margin-bottom: 14px;
         box-shadow: var(--shadow);
       }
       .hero-label { font-size: 12px; color: var(--dim); font-weight: 600; }
@@ -224,7 +226,7 @@
       .chip-down { color: var(--red); background: var(--red-wash); }
       .chip-flat { color: var(--dim); background: var(--card-2); }
       .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
-      .fact { background: var(--wash); border: 1px solid var(--line); border-radius: 14px; padding: 9px 10px; }
+      .fact { background: var(--wash); border: 1px solid transparent; border-radius: 16px; padding: 10px 11px; }
       .fact span { display: block; font-size: 10.5px; color: var(--dim); font-weight: 600; margin-bottom: 2px; }
       .fact b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
       .fact.f-exp b { color: var(--red); }
@@ -255,7 +257,7 @@
       .mrow .row-title, .mrow .row-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .cat-row + .cat-row { border-top: 1px solid var(--line); }
       .ico {
-        width: 36px; height: 36px; border-radius: 12px; flex: none;
+        width: 36px; height: 36px; border-radius: 13px; flex: none;
         display: grid; place-items: center;
       }
       .row-main { flex: 1; min-width: 0; }
@@ -304,11 +306,11 @@
       .chip {
         display: inline-flex; align-items: center; gap: 6px; flex: none;
         min-height: 38px; padding: 7px 12px; border-radius: 999px;
-        border: 1px solid var(--line); background: var(--bg-2); color: var(--txt);
+        border: 1px solid var(--card-line); background: var(--bg-2); color: var(--txt);
         font-size: 12.5px; font-weight: 600;
       }
       .chip svg { flex: none; }
-      .chip[aria-pressed="true"] { border-color: rgba(56, 219, 232, .55); background: var(--cyan-wash); color: var(--cyan); }
+      .chip[aria-pressed="true"] { border-color: rgba(56, 219, 232, .5); background: var(--cyan-wash); color: var(--cyan); }
       .chip-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
       .chip-ghost { border-style: dashed; color: var(--dim); }
       .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--dim); margin: 12px 0 6px; }
@@ -403,6 +405,42 @@
       .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
       .sheet-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
       .x { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--dim); }
+      /* ---------- dashboard ---------- */
+      .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+      .stat {
+        background: var(--card); border: 1px solid var(--card-line); border-radius: 18px;
+        padding: 12px 13px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 3px;
+      }
+      .stat-top { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; color: var(--dim); }
+      .stat-ico { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+      .stat b { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; white-space: nowrap; }
+      .stat small { font-size: 10.5px; color: var(--dim-2); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cmp-row { margin-bottom: 10px; }
+      .cmp-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--dim); }
+      .cmp-top b { font-size: 14px; color: var(--txt); white-space: nowrap; }
+      .cmp-track { height: 8px; border-radius: 6px; background: var(--track-bg); overflow: hidden; margin-top: 6px; }
+      .cmp-track i { display: block; height: 100%; border-radius: 6px; }
+      .cmp-foot { margin-top: 2px; }
+      .hero-cta { font-size: 21px; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; margin-top: 6px; }
+      .bud-hero { background: var(--wash); border-radius: 18px; padding: 13px 14px; margin: 2px 0 14px; }
+      .bud-hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+      .bud-hero-top b { font-size: 27px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; line-height: 1.2; }
+      .bud-hero-top span { font-size: 11.5px; color: var(--dim); font-weight: 600; }
+      .chart-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+      .mini { background: var(--wash); border-radius: 14px; padding: 9px 11px; }
+      .mini span { display: block; font-size: 10.5px; color: var(--dim); font-weight: 600; }
+      .mini b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.02em; margin-top: 1px; white-space: nowrap; }
+      .mini small { display: block; font-size: 10px; color: var(--dim-2); font-weight: 600; }
+      @media (prefers-reduced-motion: no-preference) {
+        .app.anim { animation: mxIn .18s ease-out both; }
+        .sheet { animation: mxSheet .2s cubic-bezier(.22, .9, .3, 1) both; }
+        .scrim { animation: mxFade .16s ease-out both; }
+        .bar { transition: height .18s ease, background .15s ease; }
+        .btn:active, .chip:active, .top-add:active { transform: scale(.97); }
+      }
+      @keyframes mxIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @keyframes mxSheet { from { opacity: .5; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+      @keyframes mxFade { from { opacity: 0; } to { opacity: 1; } }
       @media (max-width: 370px) {
         .nav { padding: 7px 10px calc(9px + env(safe-area-inset-bottom)); }
         .nav-inner { gap: 2px; }
@@ -572,7 +610,7 @@
             amount: "", note: "", cat: CATS[0].name, src: "كاش", day: now.getDate(),
             editId: null, confirmDelete: false, msg: null,
             search: "", filterCat: "", filterSrc: "",
-            showAllCats: false, chartDay: null,
+            showAllCats: false, showAllBud: false, chartDay: null,
             genAdd: "", genTake: "", genEdit: null, genEditVal: "", genConfirm: null,
             insAdd: "", insTake: "", insEdit: null, insEditVal: "", insConfirm: null,
             budEdit: null, budVal: "",
@@ -814,8 +852,22 @@
           if (pct >= 80) return { pct: pct, cls: "near", pill: "pill-near", word: "قربت تخلص", color: "var(--amber)" };
           return { pct: pct, cls: "ok", pill: "pill-ok", word: "تحت الحد", color: "var(--green)" };
         }
+        /* ================= summary dashboard ================= */
+        function statCard(o) {
+          return '<div class="stat">' +
+            '<div class="stat-top"><span class="stat-ico" style="background:' + o.tint + ";color:" + o.color + '">' + svg(o.icon, 15) + "</span>" + o.label + "</div>" +
+            '<b class="num">' + o.value + "</b>" +
+            "<small>" + o.sub + "</small>" +
+            "</div>";
+        }
+        function cmpRow(label, value, max, color) {
+          var w = value > 0 && max > 0 ? Math.max(5, Math.round((value / max) * 100)) : 0;
+          return '<div class="cmp-row">' +
+            '<div class="cmp-top"><span>' + label + '</span><b class="num">' + (value > 0 ? num(value) + " ج.م" : "مفيش") + "</b></div>" +
+            '<div class="cmp-track"><i style="width:' + w + "%;background:" + color + '"></i></div>' +
+            "</div>";
+        }
 
-        /* ================= summary view ================= */
         function renderSummary() {
           var list = monthExpenses(S.cur.y, S.cur.m);
           var spent = sum(list);
@@ -823,7 +875,10 @@
           var rate = rateOf(S.cur.y, S.cur.m);
           var pay = round2(days.length * rate);
           var diff = round2(pay - spent);
-          var word = diff > 0 ? { t: "الشهر طالع بزيادة", c: "chip-up" } : diff < 0 ? { t: "الشهر نازل بنقص", c: "chip-down" } : { t: "على بعضه", c: "chip-flat" };
+          var dim = daysInMonth(S.cur.y, S.cur.m);
+          var curKey = S.cur.y * 12 + S.cur.m;
+          var nowKey = now.getFullYear() * 12 + now.getMonth();
+          var elapsed = curKey === nowKey ? now.getDate() : (curKey < nowKey ? dim : 0);
 
           var fundsRows = [];
           S.sources.forEach(function (k) { if (!isInsta(k) && fundsRows.indexOf(k) < 0) fundsRows.push(k); });
@@ -831,50 +886,120 @@
           var left = round2(fundsRows.reduce(function (s, k) { return s + (typeof S.funds[k] === "number" ? S.funds[k] : 0); }, 0) + genNet());
           var hasLeft = fundsRows.some(function (k) { return typeof S.funds[k] === "number"; }) || S.general.length > 0;
 
+          var monthStart = new Date(S.cur.y, S.cur.m, 1).getTime();
+          var monthEnd = new Date(S.cur.y, S.cur.m + 1, 1).getTime();
+          var income = round2(S.general.reduce(function (s, g) {
+            if (g.kind === "take") return s;
+            return (g.ts >= monthStart && g.ts < monthEnd) ? s + g.amount : s;
+          }, 0));
+
+          var word = diff > 0 ? { t: "الشهر طالع بزيادة", c: "chip-up" } : diff < 0 ? { t: "الشهر نازل بنقص", c: "chip-down" } : { t: "على بعضه", c: "chip-flat" };
+
           var h = monthHTML();
 
-          /* hero */
-          h += '<section class="hero">' +
+          /* 1. hero: اللي فاضل */
+          var blank = !hasLeft && !list.length && !days.length && !S.general.length;
+          if (blank) {
+            h += '<section class="hero">' +
+              '<div class="hero-label">أهلاً بيك</div>' +
+              '<div class="hero-cta">سجّل أول مصروف وأنا أحسبلك الشهر كله</div>' +
+              '<button class="btn btn-primary btn-mini" data-act="open-sheet" style="margin-top:12px">مصروف جديد</button>' +
+              "</section>";
+          } else h += '<section class="hero">' +
             '<div class="hero-label">' + (hasLeft ? "فاضل معاك" : "الفرق في " + MONTHS[S.cur.m]) + "</div>" +
             '<div class="hero-value num"><bdi>' + num(hasLeft ? left : Math.abs(diff)) + '</bdi><span class="cur">ج.م</span></div>' +
             '<span class="hero-chip ' + word.c + '"><bdi>' + (diff > 0 ? "+" : diff < 0 ? "−" : "") + num(Math.abs(diff)) + "</bdi> · " + word.t + "</span>" +
-            '<div class="hero-facts">' +
-            '<div class="fact f-exp"><span>صرفت</span><b class="num">' + num(spent) + "</b></div>" +
-            '<div class="fact f-pay"><span>هتقبض</span><b class="num">' + num(pay) + "</b></div>" +
-            '<div class="fact"><span>يوم شغل</span><b class="num">' + days.length + "</b></div>" +
-            "</div></section>";
+            "</section>";
 
-          /* daily chart */
-          var dim = daysInMonth(S.cur.y, S.cur.m);
+          /* 2. أربع كروت صغيرة */
+          h += '<div class="stats">' +
+            statCard({
+              icon: "down", label: "صرفت", color: "var(--red)", tint: "var(--red-wash)",
+              value: list.length ? num(spent) : "—",
+              sub: list.length ? countAr(list.length) : "لسه مفيش مصاريف"
+            }) +
+            statCard({
+              icon: "up", label: "دخل", color: "var(--green)", tint: "var(--green-wash)",
+              value: income > 0 ? num(income) : "—",
+              sub: income > 0 ? "اتضاف في الرصيد" : "مفيش دخل مسجّل"
+            }) +
+            statCard({
+              icon: "wallet", label: "هقبض", color: "var(--cyan)", tint: "var(--cyan-wash)",
+              value: pay > 0 ? num(pay) : "—",
+              sub: pay > 0 ? days.length + " يوم × " + num(rate) : "حدّد سعر اليوم"
+            }) +
+            statCard({
+              icon: "cal", label: "أيام شغل", color: "var(--violet)", tint: "rgba(167,139,250,.14)",
+              value: days.length ? String(days.length) : "—",
+              sub: days.length ? "من " + dim + " يوم" : "لسه مسجلتش أيام"
+            }) +
+            "</div>";
+
+          /* 3. مقارنة بالشهر اللي فات */
+          var prev = shiftMonth(S.cur, -1);
+          var prevList = monthExpenses(prev.y, prev.m);
+          var prevSpent = sum(prevList);
+          var delta = round2(spent - prevSpent);
+          var pct = prevSpent > 0 ? Math.round((delta / prevSpent) * 100) : null;
+          var cmpMax = Math.max(spent, prevSpent) || 1;
+          h += '<section class="card">' +
+            '<div class="card-head"><h2 class="card-title">' + svg("chart", 17) + "مقارنة بالشهر اللي فات</h2>" +
+            '<span class="card-note">' + MONTHS[prev.m] + " " + prev.y + "</span></div>";
+          if (!spent && !prevList.length) {
+            h += '<p class="empty">مفيش حاجة نقارنها لسه. سجّل مصاريف الشهر ده أو اللي فات وأنا أقولك الفرق.</p>';
+          } else {
+            h += cmpRow(MONTHS[S.cur.m] + " " + S.cur.y, spent, cmpMax, "var(--cyan)") +
+              cmpRow(MONTHS[prev.m] + " " + prev.y, prevSpent, cmpMax, "var(--dim-2)") +
+              '<div class="cmp-foot">' +
+              (pct === null
+                ? '<span class="hero-chip chip-flat">مفيش صرف في ' + MONTHS[prev.m] + "</span>"
+                : '<span class="hero-chip ' + (delta > 0 ? "chip-down" : delta < 0 ? "chip-up" : "chip-flat") + '">' +
+                  (delta > 0 ? "أكتر" : delta < 0 ? "أقل" : "زي بعض") +
+                  (delta ? " بـ " + num(Math.abs(delta)) + " ج.م" : "") +
+                  (delta ? " · <bdi>" + Math.abs(pct) + "%</bdi>" : "") + "</span>") +
+              "</div>";
+          }
+          h += "</section>";
+
+          /* 4. الرسم اليومي + أعلى يوم + المتوسط */
           var perDay = [];
           for (var d = 1; d <= dim; d++) perDay.push({ d: d, total: 0, n: 0 });
           list.forEach(function (e) {
             var dd = new Date(e.ts).getDate();
             if (perDay[dd - 1]) { perDay[dd - 1].total = round2(perDay[dd - 1].total + e.amount); perDay[dd - 1].n++; }
           });
-          var maxDay = Math.max.apply(null, perDay.map(function (x) { return x.total; }).concat([0]));
+          var maxDay = 0, topDay = null;
+          perDay.forEach(function (x) { if (x.total > maxDay) { maxDay = x.total; topDay = x; } });
           var pick = S.ui.chartDay ? perDay[S.ui.chartDay - 1] : null;
+          var avg = spent > 0 && elapsed > 0 ? round2(spent / elapsed) : null;
           h += '<section class="card">' +
             '<div class="card-head"><h2 class="card-title">' + svg("chart", 17) + "صرفت في الشهر</h2>" +
-            '<span class="card-note">' + countAr(list.length) + "</span></div>" +
-            '<div class="chart">' +
+            '<span class="card-note">' + (list.length ? countAr(list.length) : "لسه مفيش") + "</span></div>";
+          if (maxDay > 0) {
+            h += '<div class="chart">' +
             perDay.map(function (x) {
               var hp = maxDay > 0 ? Math.max(3, Math.round((x.total / maxDay) * 100)) : 3;
-              var isToday = S.cur.y === now.getFullYear() && S.cur.m === now.getMonth() && x.d === now.getDate();
+              var isToday = curKey === nowKey && x.d === now.getDate();
               var on = S.ui.chartDay === x.d;
               return '<span class="bar-wrap"><button class="bar' + (on ? " on" : "") + (isToday ? " today" : "") + '" style="height:' + hp + '%" data-act="chart-day" data-day="' + x.d + '" aria-label="يوم ' + x.d + '"></button></span>';
             }).join("") +
             "</div>" +
             '<div class="chart-foot"><span>1 ' + MONTHS[S.cur.m] + "</span><span>" + dim + "</span></div>" +
-            '<div class="chart-pick">' +
-            (pick
-              ? "<span>يوم <b>" + pick.d + " " + MONTHS[S.cur.m] + "</b> · " + pick.n + " حركة</span><b class=\"num\">" + num(pick.total) + " ج.م</b>"
-              : (maxDay > 0
-                ? "<span>دوس على أي يوم</span><b class=\"num\">أعلى يوم " + num(maxDay) + " ج.م</b>"
-                : "<span>لسه مفيش صرف في الشهر ده</span>") ) +
-            "</div></section>";
+            '<div class="chart-stats">' +
+            '<div class="mini"><span>' + (pick ? "يوم " + pick.d : "أعلى يوم") + "</span>" +
+            '<b class="num">' + (pick ? num(pick.total) : topDay ? num(topDay.total) : "—") + "</b>" +
+            "<small>" + (pick ? countAr(pick.n) : topDay ? topDay.d + " " + MONTHS[S.cur.m] : "لسه مفيش صرف") + "</small></div>" +
+            '<div class="mini"><span>متوسط الصرف في اليوم</span>' +
+            '<b class="num">' + (avg !== null ? num(avg) : "—") + "</b>" +
+            "<small>" + (avg !== null ? "على " + elapsed + " يوم" : "لسه مفيش صرف") + "</small></div>" +
+            "</div>" +
+            '<p class="hint">دوس على أي يوم في الرسم تشوف صرفه.</p>';
+          } else {
+            h += '<p class="empty">لسه مفيش صرف في الشهر ده. أول ما تسجّل مصروف هتلاقي الرسم هنا.</p>';
+          }
+          h += "</section>";
 
-          /* categories */
+          /* 5. الأقسام: شريط النسب + أعلى ٣ */
           var byCat = CATS.map(function (c) {
             var rows = list.filter(function (e) { return e.cat === c.name; });
             return { cat: c, total: sum(rows), n: rows.length };
@@ -889,22 +1014,22 @@
             h += '<div class="stack">' + byCat.map(function (x) {
               return '<i style="width:' + ((x.total / catTotal) * 100) + "%;background:" + x.cat.color + '"></i>';
             }).join("") + "</div>";
-            var shown = S.ui.showAllCats ? byCat : byCat.slice(0, 4);
+            var shown = S.ui.showAllCats ? byCat : byCat.slice(0, 3);
             h += shown.map(function (x) {
-              var pct = catTotal > 0 ? Math.round((x.total / catTotal) * 100) : 0;
+              var pctc = catTotal > 0 ? Math.round((x.total / catTotal) * 100) : 0;
               return '<div class="cat-row">' +
                 '<span class="ico" style="background:' + x.cat.color + '22;color:' + x.cat.color + '">' + svg(x.cat.icon, 18) + "</span>" +
-                '<span class="row-main"><span class="row-title">' + x.cat.name + '</span><span class="row-sub"><bdi>' + pct + "%</bdi> من الشهر · " + countAr(x.n) + "</span></span>" +
+                '<span class="row-main"><span class="row-title">' + x.cat.name + '</span><span class="row-sub"><bdi>' + pctc + "%</bdi> من الشهر · " + countAr(x.n) + "</span></span>" +
                 '<span class="row-amt num">' + num(x.total) + "<small>ج.م</small></span>" +
                 "</div>";
             }).join("");
-            if (byCat.length > 4) {
-              h += '<button class="see-all" data-act="toggle-cats">' + (S.ui.showAllCats ? "اقفل" : "شوف الكل (" + byCat.length + ")") + "</button>";
+            if (byCat.length > 3) {
+              h += '<button class="see-all" data-act="toggle-cats">' + (S.ui.showAllCats ? "اقفل" : "شوف كل الأقسام (" + byCat.length + ")") + "</button>";
             }
           }
           h += "</section>";
 
-          /* budgets */
+          /* 6. الميزانية: أقرب حاجة للحد */
           var budCats = Object.keys(S.budgets).filter(function (k) { return S.budgets[k] > 0; });
           var totalBudget = round2(budCats.reduce(function (s, k) { return s + S.budgets[k]; }, 0));
           var budgetedSpent = round2(budCats.reduce(function (s, k) {
@@ -915,7 +1040,7 @@
           var pctAll = totalBudget > 0 ? Math.min(100, Math.round((budgetedSpent / totalBudget) * 100)) : 0;
           var gaugeColor = pctAll >= 100 ? "var(--red)" : pctAll >= 80 ? "var(--amber)" : "var(--cyan)";
           h += '<section class="card">' +
-            '<div class="card-head"><h2 class="card-title">' + svg("target", 17) + "ميزانية الشهر</h2>" +
+            '<div class="card-head"><h2 class="card-title">' + svg("target", 17) + "فاضل من الميزانية</h2>" +
             '<span class="card-note">' + (budCats.length ? pctAll + "%" : "مش متظبطة") + "</span></div>";
           if (!budCats.length) {
             h += '<p class="empty">حدّد ميزانية لأي قسم وتقدر تعرف فاضل منه كام قبل ما تخلص.</p>';
@@ -923,36 +1048,36 @@
               return '<button class="chip" data-act="bud-edit" data-cat="' + c.name + '">' + svg(c.icon, 15) + c.name + "</button>";
             }).join("") + "</div>";
           } else {
-            var r = 46, circ = Math.PI * r;
-            h += '<div class="gauge">' +
-              '<svg width="140" height="82" viewBox="0 0 140 82" aria-hidden="true">' +
-              '<path d="M14 74a56 56 0 0 1 112 0" fill="none" stroke="var(--gauge-track)" stroke-width="11" stroke-linecap="round"/>' +
-              '<path d="M14 74a56 56 0 0 1 112 0" fill="none" stroke="' + gaugeColor + '" stroke-width="11" stroke-linecap="round" ' +
-              'stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ - (circ * pctAll) / 100) + '"/>' +
-              "</svg>" +
-              '<div class="gauge-txt"><b class="num">' + num(Math.max(0, remaining)) + '</b><span>' + (remaining < 0 ? "عدّيت الميزانية" : "فاضل من الميزانية") + "</span></div>" +
+            var budRows = budCats.map(function (k) {
+              var c = catOf(k);
+              var sp = sum(list.filter(function (e) { return e.cat === k; }));
+              return { key: k, cat: c, spent: sp, limit: S.budgets[k], state: budgetState(k, sp, S.budgets[k]) };
+            }).sort(function (a, b) { return b.state.pct - a.state.pct; });
+            h += '<div class="bud-hero">' +
+              '<div class="bud-hero-top"><b class="num" style="color:' + gaugeColor + '">' + num(Math.max(0, remaining)) + "</b><span>" + (remaining < 0 ? "عدّيت الميزانية" : "فاضل من الميزانية") + "</span></div>" +
+              '<div class="track"><i style="width:' + pctAll + "%;background:" + gaugeColor + '"></i></div>' +
               "</div>" +
-              '<div class="hero-facts" style="margin-top:8px">' +
+              '<div class="hero-facts">' +
               '<div class="fact"><span>الميزانية</span><b class="num">' + num(totalBudget) + "</b></div>" +
               '<div class="fact"><span>صرفت منها</span><b class="num">' + num(budgetedSpent) + "</b></div>" +
               '<div class="fact"><span>أقسام</span><b class="num">' + budCats.length + "</b></div>" +
               "</div>";
-            h += budCats.map(function (k) {
-              var c = catOf(k);
-              var rows = list.filter(function (e) { return e.cat === k; });
-              var sp = sum(rows);
-              var st = budgetState(k, sp, S.budgets[k]);
+            var budShown = S.ui.showAllBud ? budRows : budRows.slice(0, 3);
+            h += budShown.map(function (x) {
               return '<div class="bud">' +
                 '<div class="bud-top">' +
-                '<span class="ico" style="background:' + c.color + '22;color:' + c.color + '">' + svg(c.icon, 17) + "</span>" +
-                '<span class="row-main"><span class="row-title">' + c.name + '</span><span class="row-sub">' + num(sp) + " من " + num(S.budgets[k]) + " ج.م</span></span>" +
-                '<span class="pill ' + st.pill + '">' + st.word + "</span>" +
+                '<span class="ico" style="background:' + x.cat.color + '22;color:' + x.cat.color + '">' + svg(x.cat.icon, 17) + "</span>" +
+                '<span class="row-main"><span class="row-title">' + x.cat.name + '</span><span class="row-sub">' + num(x.spent) + " من " + num(x.limit) + " ج.م</span></span>" +
+                '<span class="pill ' + x.state.pill + '">' + x.state.word + "</span>" +
                 "</div>" +
-                '<div class="track" style="margin-top:8px"><i style="width:' + Math.min(100, st.pct) + "%;background:" + st.color + '"></i></div>' +
-                '<div class="bud-foot"><span><bdi>' + Math.round(st.pct) + "%</bdi></span><span>" +
-                (sp > S.budgets[k] ? "زيادة " + num(round2(sp - S.budgets[k])) : "فاضل " + num(round2(S.budgets[k] - sp))) + " ج.م</span></div>" +
+                '<div class="track" style="margin-top:8px"><i style="width:' + Math.min(100, x.state.pct) + "%;background:" + x.state.color + '"></i></div>' +
+                '<div class="bud-foot"><span><bdi>' + Math.round(x.state.pct) + "%</bdi></span><span>" +
+                (x.spent > x.limit ? "زيادة " + num(round2(x.spent - x.limit)) : "فاضل " + num(round2(x.limit - x.spent))) + " ج.م</span></div>" +
                 "</div>";
             }).join("");
+            if (budRows.length > 3) {
+              h += '<button class="see-all" data-act="toggle-bud">' + (S.ui.showAllBud ? "اقفل" : "شوف كل الأقسام (" + budRows.length + ")") + "</button>";
+            }
             h += '<div class="chips" style="margin-top:12px">' + CATS.filter(function (c) { return !S.budgets[c.name]; }).map(function (c) {
               return '<button class="chip chip-ghost" data-act="bud-edit" data-cat="' + c.name + '">+ ' + c.name + "</button>";
             }).join("") + "</div>";
@@ -968,7 +1093,15 @@
           }
           h += "</section>";
 
-          /* general balance */
+          /* 7. آخر ٣ حركات */
+          var recent = list.slice(0, 3);
+          h += '<section class="card">' +
+            '<div class="card-head"><h2 class="card-title">' + svg("list", 17) + "آخر الحركات</h2>" +
+            '<a class="card-note" href="#/expenses" data-tab="expenses" style="color:var(--cyan);text-decoration:none;font-weight:700">شوف الكل</a></div>' +
+            (recent.length ? recent.map(function (e) { return expRowHTML(e); }).join("") : '<p class="empty">لسه مفيش حركات في الشهر ده.</p>') +
+            "</section>";
+
+          /* 8. الرصيد الإضافي */
           var genLeft = genNet();
           var genAdded = round2(S.general.reduce(function (s, x) { return s + (x.kind === "take" ? 0 : x.amount); }, 0));
           var genTaken = round2(S.general.reduce(function (s, x) { return s + (x.kind === "take" ? x.amount : 0); }, 0));
@@ -1002,7 +1135,7 @@
                 '<span class="ico" style="background:' + (isTake ? "rgba(251,113,133,.13);color:#fb7185" : "rgba(52,211,153,.13);color:#34d399") + '">' + svg(isTake ? "down" : "up", 17) + "</span>" +
                 '<span class="row-main"><span class="row-title">' + (isTake ? "خصم من الرصيد" : (g.id === "mx-general-legacy" ? "الرصيد القديم" : "إضافة رصيد")) +
                 '</span><span class="row-sub">' + (g.ts ? dayLabel(new Date(g.ts)) : "أول الشهر") + "</span></span>" +
-                '<span class="row-amt num" style="color:' + (isTake ? "#fb7185" : "#34d399") + '">' + (isTake ? "−" : "+") + num(g.amount) + "<small>ج.م</small></span>" +
+                '<span class="row-amt num" style="color:' + (isTake ? "var(--red)" : "var(--green)") + '">' + (isTake ? "−" : "+") + num(g.amount) + "<small>ج.م</small></span>" +
                 '<button class="btn btn-mini" data-act="gen-edit" data-id="' + esc(g.id) + '" aria-label="تعديل">' + svg("edit", 15) + '</button>' +
                 '<button class="btn btn-mini btn-danger" data-act="gen-del" data-id="' + esc(g.id) + '">' + svg("trash", 15) + "</button>" +
                 "</div>";
@@ -1010,7 +1143,7 @@
           }
           h += "</section>";
 
-          /* funds per source */
+          /* 9. اللي معاك في كل مصدر */
           h += '<section class="card">' +
             '<div class="card-head"><h2 class="card-title">' + svg("wallet", 17) + "اللي معاك في كل مصدر</h2>" +
             '<span class="card-note">' + (fundsRows.length ? fundsRows.length + " مصدر" : "مش متحدد") + "</span></div>";
@@ -1021,7 +1154,7 @@
               var val = typeof S.funds[k] === "number" ? S.funds[k] : null;
               var draft = S.ui.fundDraft === k;
               return '<div class="cat-row">' +
-                '<span class="ico" style="background:rgba(56,219,232,.12);color:#38dbe8">' + svg(srcIcon(k), 17) + "</span>" +
+                '<span class="ico" style="background:var(--cyan-wash);color:var(--cyan)">' + svg(srcIcon(k), 17) + "</span>" +
                 '<span class="row-main"><span class="row-title">' + esc(k) + '</span><span class="row-sub">' +
                 (draft ? (val === null ? "اكتب اللي معاك" : "اكتب المبلغ اللي تزوّده") : (val === null ? "مش متحدد" : "اللي فاضل")) + "</span></span>" +
                 (draft
@@ -1034,15 +1167,7 @@
           }
           h += "</section>";
 
-          /* recent */
-          var recent = list.slice(0, 6);
-          h += '<section class="card">' +
-            '<div class="card-head"><h2 class="card-title">' + svg("list", 17) + "آخر الحركات</h2>" +
-            '<a class="card-note" href="#/expenses" data-tab="expenses" style="color:#38dbe8;text-decoration:none">شوف الكل</a></div>' +
-            (recent.length ? recent.map(function (e) { return expRowHTML(e); }).join("") : '<p class="empty">لسه مفيش حركات في الشهر ده.</p>') +
-            "</section>";
-
-          /* last six months */
+          /* 10. آخر ست شهور */
           var months = [];
           for (var i = 0; i < 6; i++) {
             var mm = shiftMonth({ y: S.cur.y, m: S.cur.m }, -i);
@@ -1329,13 +1454,16 @@
         }
 
         /* ================= render ================= */
+        var lastRenderedTab = null;
         function render() {
           var body = S.tab === "expenses" ? renderExpenses()
             : S.tab === "work" ? renderWork()
             : S.tab === "insta" ? renderInsta()
             : renderSummary();
           var root = document.getElementById("root");
-          root.innerHTML = '<div class="app">' + headerHTML() + body + "</div>" + navHTML() + renderSheet();
+          var anim = lastRenderedTab !== null && lastRenderedTab !== S.tab;
+          lastRenderedTab = S.tab;
+          root.innerHTML = '<div class="app' + (anim ? " anim" : "") + '">' + headerHTML() + body + "</div>" + navHTML() + renderSheet();
         }
         /* ================= actions ================= */
         function msg(text, err) { S.ui.msg = { text: text, err: !!err }; }
@@ -1406,6 +1534,7 @@
             S.ui.chartDay = S.ui.chartDay === d ? null : d;
           },
           "toggle-cats": function () { S.ui.showAllCats = !S.ui.showAllCats; },
+          "toggle-bud": function () { S.ui.showAllBud = !S.ui.showAllBud; },
 
           "bud-edit": function (el) {
             var c = el.getAttribute("data-cat");
@@ -1645,7 +1774,7 @@
             if (!el) return;
             var act = el.getAttribute("data-act");
             if (act === "month-prev" || act === "month-next" || act === "month-now" ||
-                act === "chart-day" || act === "toggle-cats" || act === "open-sheet" || act === "close-sheet" ||
+                act === "chart-day" || act === "toggle-cats" || act === "toggle-bud" || act === "open-sheet" || act === "close-sheet" ||
                 act === "pick-cat" || act === "pick-src" || act === "filter-cat" || act === "filter-all" ||
                 act === "sugg" || act === "gen-edit" || act === "ins-edit" || act === "bud-edit" ||
                 act === "fund-open" || act === "sheet-cat" || act === "sheet-src" || act === "new-source" || act === "toggle-theme") {

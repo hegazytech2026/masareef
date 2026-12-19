@@ -1,16 +1,15 @@
 {
-  "id": "./index.html?app=insta",
   "name": "انستا - مصاريفي",
   "short_name": "انستا",
-  "description": "مصاريف إنستاباي المسجّلة على جهازك.",
+  "description": "مصاريفك وأيام شغلك وقبضك، كل حاجة على تليفونك ومفيش حاجة بتتبعت لأي مكان.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html?app=insta#/insta",
+  "start_url": "./#/insta",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fdfcfb",
-  "theme_color": "#fdfcfb",
+  "background_color": "#0b0f16",
+  "theme_color": "#0b0f16",
   "icons": [
     {
       "src": "./1-icon-insta-192.png",

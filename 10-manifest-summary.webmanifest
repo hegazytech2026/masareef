@@ -1,16 +1,15 @@
 {
-  "id": "./index.html?app=summary",
   "name": "الخلاصة - مصاريفي",
   "short_name": "الخلاصة",
-  "description": "فلوسك راحت فين: الإجماليات والنِسَب على تليفونك، مفيش حاجة بتتبعت لأي مكان.",
+  "description": "مصاريفك وأيام شغلك وقبضك، كل حاجة على تليفونك ومفيش حاجة بتتبعت لأي مكان.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html?app=summary#/",
+  "start_url": "./#/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fdfcfb",
-  "theme_color": "#fdfcfb",
+  "background_color": "#0b0f16",
+  "theme_color": "#0b0f16",
   "icons": [
     {
       "src": "./1-icon-summary-192.png",

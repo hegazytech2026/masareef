@@ -1,16 +1,15 @@
 {
-  "id": "./index.html?app=work",
   "name": "أيام الشغل - مصاريفي",
   "short_name": "أيام الشغل",
-  "description": "أيام شغلك وقبضك في مكان واحد، وكل حاجة على تليفونك.",
+  "description": "مصاريفك وأيام شغلك وقبضك، كل حاجة على تليفونك ومفيش حاجة بتتبعت لأي مكان.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html?app=work#/work",
+  "start_url": "./#/work",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fdfcfb",
-  "theme_color": "#fdfcfb",
+  "background_color": "#0b0f16",
+  "theme_color": "#0b0f16",
   "icons": [
     {
       "src": "./7-icon-work-192.png",

@@ -1,16 +1,15 @@
 {
-  "id": "./index.html?app=expenses",
   "name": "المصاريف - مصاريفي",
   "short_name": "المصاريف",
-  "description": "سجّل مصاريفك بسرعة، وكل حاجة على تليفونك ومفيش حاجة بتتبعت لأي مكان.",
+  "description": "مصاريفك وأيام شغلك وقبضك، كل حاجة على تليفونك ومفيش حاجة بتتبعت لأي مكان.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html?app=expenses#/expenses",
+  "start_url": "./#/expenses",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fdfcfb",
-  "theme_color": "#fdfcfb",
+  "background_color": "#0b0f16",
+  "theme_color": "#0b0f16",
   "icons": [
     {
       "src": "./4-icon-expenses-192.png",

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0f16" />
-    <meta name="app-ver" content="v14" />
+    <meta name="app-ver" content="v15" />
     <meta name="description" content="مصاريفك وأيام شغلك وقبضك، كل حاجة على تليفونك ومفيش حاجة بتتبعت لأي مكان." />
     <link rel="manifest" href="./manifest.webmanifest" id="mx-manifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -610,11 +610,11 @@
             amount: "", note: "", cat: CATS[0].name, src: "كاش", day: now.getDate(),
             editId: null, confirmDelete: false, msg: null,
             search: "", filterCat: "", filterSrc: "",
-            showAllCats: false, showAllBud: false, chartDay: null,
+            showAllCats: false, showAllBud: false, showAllNotes: false, chartDay: null,
             genAdd: "", genTake: "", genEdit: null, genEditVal: "", genConfirm: null,
             insAdd: "", insTake: "", insEdit: null, insEditVal: "", insConfirm: null,
             budEdit: null, budVal: "",
-            sheet: null, sheetAmount: "", sheetCat: CATS[0].name, sheetSrc: "كاش",
+            sheet: null, sheetAmount: "", sheetNote: "", sheetCat: CATS[0].name, sheetSrc: "كاش",
             rateDraft: null, newSource: "", sourceDraft: "", renameFrom: null, renameDraft: "",
             fundDraft: null, fundVal: ""
           }
@@ -971,6 +971,7 @@
           var maxDay = 0, topDay = null;
           perDay.forEach(function (x) { if (x.total > maxDay) { maxDay = x.total; topDay = x; } });
           var pick = S.ui.chartDay ? perDay[S.ui.chartDay - 1] : null;
+          var pickRows = pick ? list.filter(function (e) { return new Date(e.ts).getDate() === pick.d; }) : [];
           var avg = spent > 0 && elapsed > 0 ? (spent / elapsed) : null;
           var avgShown = avg === null ? null : (avg >= 100 ? Math.round(avg) : Math.round(avg * 10) / 10);
           h += '<section class="card">' +
@@ -994,6 +995,9 @@
             '<b class="num">' + (avgShown !== null ? num(avgShown) : "—") + "</b>" +
             "<small>" + (avg !== null ? "على " + elapsed + " يوم" : "لسه مفيش صرف") + "</small></div>" +
             "</div>" +
+            (pick && pickRows.length
+              ? '<div style="margin-top:8px">' + pickRows.map(function (e) { return expRowHTML(e); }).join("") + "</div>"
+              : "") +
             '<p class="hint">دوس على أي يوم في الرسم تشوف صرفه.</p>';
           } else {
             h += '<p class="empty">لسه مفيش صرف في الشهر ده. أول ما تسجّل مصروف هتلاقي الرسم هنا.</p>';
@@ -1029,6 +1033,48 @@
             }
           }
           h += "</section>";
+
+          /* 5b. صرفت في إيه — بالكلام اللي هو كتبه */
+          var noteMap = {}, noteOrder = [];
+          list.forEach(function (e) {
+            var n = (e.note || "").trim();
+            if (!n) return;
+            var k = n.toLowerCase();
+            if (!noteMap[k]) { noteMap[k] = { note: n, total: 0, n: 0, cats: {} }; noteOrder.push(k); }
+            noteMap[k].total = round2(noteMap[k].total + e.amount);
+            noteMap[k].n++;
+            noteMap[k].cats[e.cat] = (noteMap[k].cats[e.cat] || 0) + 1;
+          });
+          var noteRows = noteOrder.map(function (k) { return noteMap[k]; }).sort(function (a, b) { return b.total - a.total; });
+          var noteTotal = sum(noteRows.map(function (x) { return { amount: x.total }; }));
+          var noNoteCount = list.filter(function (e) { return !(e.note || "").trim(); }).length;
+          if (noteRows.length || noNoteCount) {
+            h += '<section class="card">' +
+              '<div class="card-head"><h2 class="card-title">' + svg("edit", 17) + "صرفت في إيه</h2>" +
+              '<span class="card-note">' + (noteRows.length ? (noteRows.length === 1 ? "حاجة واحدة" : noteRows.length + " حاجات") : "لسه مفيش") + "</span></div>";
+            if (!noteRows.length) {
+              h += '<p class="empty">لسه مفيش مصروف كتبت جنبه صرفت في إيه. اكتبها وأنت بتسجّل المصروف وهتلاقيها هنا.</p>';
+            } else {
+              var noteShown = S.ui.showAllNotes ? noteRows : noteRows.slice(0, 5);
+              h += noteShown.map(function (x) {
+                var pctn = noteTotal > 0 ? Math.round((x.total / noteTotal) * 100) : 0;
+                var topCat = Object.keys(x.cats).sort(function (a, b) { return x.cats[b] - x.cats[a]; })[0];
+                var nc = catOf(topCat);
+                return '<div class="cat-row">' +
+                  '<span class="ico" style="background:' + nc.color + '22;color:' + nc.color + '">' + svg(nc.icon, 18) + "</span>" +
+                  '<span class="row-main"><span class="row-title">' + esc(x.note) + '</span><span class="row-sub"><bdi>' + pctn + "%</bdi> · " + countAr(x.n) + "</span></span>" +
+                  '<span class="row-amt num">' + num(x.total) + "<small>ج.م</small></span>" +
+                  "</div>";
+              }).join("");
+              if (noteRows.length > 5) {
+                h += '<button class="see-all" data-act="toggle-notes">' + (S.ui.showAllNotes ? "اقفل" : "شوف كل اللي كتبته (" + noteRows.length + ")") + "</button>";
+              }
+              if (noNoteCount) {
+                h += '<p class="hint">' + (noNoteCount === 1 ? "فيه مصروف واحد لسه من غير ما تكتب صرفت في إيه." : "فيه " + noNoteCount + " مصاريف لسه من غير ما تكتب صرفت في إيه.") + "</p>";
+              }
+            }
+            h += "</section>";
+          }
 
           /* 6. الميزانية: أقرب حاجة للحد */
           var budCats = Object.keys(S.budgets).filter(function (k) { return S.budgets[k] > 0; });
@@ -1192,6 +1238,17 @@
           return h;
         }
         /* ================= expenses view ================= */
+        function noteSuggestions() {
+          var out = [], seen = {};
+          S.expenses.forEach(function (e) {
+            var n = (e.note || "").trim();
+            if (!n || seen[n.toLowerCase()]) return;
+            seen[n.toLowerCase()] = 1;
+            out.push({ note: n, cat: e.cat });
+          });
+          return out.slice(0, 12);
+        }
+
         function renderExpenses() {
           var list = monthExpenses(S.cur.y, S.cur.m);
           var spent = sum(list);
@@ -1243,17 +1300,10 @@
           if (u.msg) h += '<p class="msg ' + (u.msg.err ? "msg-err" : "msg-ok") + '">' + esc(u.msg.text) + "</p>";
 
           /* suggestions */
-          var sugg = [];
-          var seen = {};
-          S.expenses.forEach(function (e) {
-            var n = (e.note || "").trim();
-            if (!n || seen[n.toLowerCase()]) return;
-            seen[n.toLowerCase()] = 1;
-            sugg.push({ note: n, cat: e.cat });
-          });
+          var sugg = noteSuggestions();
           if (sugg.length) {
             h += '<span class="label">اقتراحات من اللي كتبته قبل كده</span><div class="chips wrap">' +
-              sugg.slice(0, 12).map(function (s) {
+              sugg.map(function (s) {
                 return '<button class="chip chip-ghost" data-act="sugg" data-note="' + esc(s.note) + '" data-cat="' + esc(s.cat) + '">' + esc(s.note) + "</button>";
               }).join("") + "</div>";
           }
@@ -1439,12 +1489,20 @@
         function renderSheet() {
           var u = S.ui;
           if (!u.sheet) return "";
+          var sheetSugg = noteSuggestions().slice(0, 6);
           return '<div class="scrim" data-act="close-sheet"></div>' +
             '<div class="sheet" role="dialog" aria-label="مصروف سريع">' +
             '<div class="sheet-grab"></div>' +
             '<div class="sheet-head"><h3>مصروف سريع</h3>' +
             '<button class="x" data-act="close-sheet" aria-label="اقفل">' + svg("x", 18) + "</button></div>" +
             '<div class="amount-box"><input inputmode="decimal" data-field="sheetAmount" value="' + esc(u.sheetAmount) + '" placeholder="0" aria-label="المبلغ" /><span class="cur">ج.م</span></div>' +
+            '<input class="inp" data-field="sheetNote" value="' + esc(u.sheetNote) + '" placeholder="صرفت في إيه؟" maxlength="80" aria-label="صرفت في إيه" />' +
+            (sheetSugg.length
+              ? '<div class="chips wrap" style="margin-top:8px">' + sheetSugg.map(function (x) {
+                  return '<button class="chip chip-ghost" data-act="sheet-sugg" data-note="' + esc(x.note) + '" data-cat="' + esc(x.cat) + '">' + esc(x.note) + "</button>";
+                }).join("") + "</div>"
+              : "") +
+            '<span class="label">نوع المصروف</span>' +
             '<div class="chips wrap">' + CATS.map(function (c) {
               return '<button class="chip" aria-pressed="' + (u.sheetCat === c.name) + '" data-act="sheet-cat" data-cat="' + c.name + '">' +
                 '<span class="chip-dot" style="background:' + c.color + '"></span>' + c.name + "</button>";
@@ -1539,6 +1597,7 @@
             S.ui.chartDay = S.ui.chartDay === d ? null : d;
           },
           "toggle-cats": function () { S.ui.showAllCats = !S.ui.showAllCats; },
+          "toggle-notes": function () { S.ui.showAllNotes = !S.ui.showAllNotes; },
           "toggle-bud": function () { S.ui.showAllBud = !S.ui.showAllBud; },
 
           "bud-edit": function (el) {
@@ -1631,18 +1690,22 @@
             msg("اتغير الاسم");
           },
 
-          "open-sheet": function () { S.ui.sheet = true; S.ui.sheetAmount = ""; S.ui.msg = null; },
+          "open-sheet": function () { S.ui.sheet = true; S.ui.sheetAmount = ""; S.ui.sheetNote = ""; S.ui.msg = null; },
           "close-sheet": function () { S.ui.sheet = null; S.ui.msg = null; },
           "sheet-cat": function (el) { S.ui.sheetCat = el.getAttribute("data-cat"); },
           "sheet-src": function (el) { S.ui.sheetSrc = el.getAttribute("data-src"); },
+          "sheet-sugg": function (el) {
+            S.ui.sheetNote = el.getAttribute("data-note") || "";
+            S.ui.sheetCat = el.getAttribute("data-cat") || S.ui.sheetCat;
+          },
           "sheet-save": function () {
             var amount = validAmount(S.ui.sheetAmount);
             if (!amount) { msg("اكتب مبلغ صحيح أكبر من صفر.", true); return; }
             var src = S.ui.sheetSrc;
             var canApply = fundBalance(src) !== null;
             if (canApply) bumpFund(src, -amount);
-            addExpense({ id: uid(), amount: amount, cat: S.ui.sheetCat, note: "", ts: Date.now(), src: src, applied: canApply });
-            S.ui.sheet = null; S.ui.sheetAmount = ""; msg("اتسجّل");
+            addExpense({ id: uid(), amount: amount, cat: S.ui.sheetCat, note: (S.ui.sheetNote || "").trim().slice(0, 80), ts: Date.now(), src: src, applied: canApply });
+            S.ui.sheet = null; S.ui.sheetAmount = ""; S.ui.sheetNote = ""; msg("اتسجّل");
           },
 
           "edit-expense": function (el) { startEdit(el.getAttribute("data-id")); },
@@ -1747,6 +1810,7 @@
           newSource: function (v) { S.ui.sourceDraft = v; },
           fundVal: function (v) { S.ui.fundVal = v; },
           sheetAmount: function (v) { S.ui.sheetAmount = v; },
+          sheetNote: function (v) { S.ui.sheetNote = v; },
           renameDraft: function (v) { S.ui.renameDraft = v; }
         };
 
